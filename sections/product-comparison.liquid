@@ -1,0 +1,90 @@
+{%- style -%}
+  .product-comparison-{{ section.id }} {
+    padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
+  }
+
+  .product-comparison__table-{{ section.id }} {
+    width: 100%;
+    border-collapse: collapse;
+    overflow: hidden;
+    border-radius: 1rem;
+    border: 1px solid rgba(var(--color-foreground), 0.14);
+  }
+
+  .product-comparison__table-{{ section.id }} th,
+  .product-comparison__table-{{ section.id }} td {
+    border-bottom: 1px solid rgba(var(--color-foreground), 0.12);
+    padding: 1rem;
+    text-align: left;
+    font-size: 1.4rem;
+  }
+
+  .product-comparison__table-{{ section.id }} th {
+    font-weight: 700;
+  }
+
+  .product-comparison__table-{{ section.id }} tr:last-child td {
+    border-bottom: 0;
+  }
+{%- endstyle -%}
+
+<section class="product-comparison-{{ section.id }} color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width">
+    <h2 class="h1 center">{{ section.settings.heading }}</h2>
+    <table class="product-comparison__table-{{ section.id }}" role="table">
+      <thead>
+        <tr>
+          <th>{{ section.settings.feature_col_label }}</th>
+          <th>{{ section.settings.our_col_label }}</th>
+          <th>{{ section.settings.other_col_label }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for block in section.blocks %}
+          <tr {{ block.shopify_attributes }}>
+            <td>{{ block.settings.feature }}</td>
+            <td>{{ block.settings.our_product }}</td>
+            <td>{{ block.settings.traditional }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product Comparison",
+  "settings": [
+    {"type":"text","id":"heading","label":"Heading","default":"Our Product vs Traditional Alternatives"},
+    {"type":"text","id":"feature_col_label","label":"Feature column label","default":"Feature"},
+    {"type":"text","id":"our_col_label","label":"Our product column","default":"Our Product"},
+    {"type":"text","id":"other_col_label","label":"Traditional column","default":"Traditional Alternatives"},
+    {"type":"color_scheme","id":"color_scheme","label":"Color scheme","default":"scheme-2"},
+    {"type":"range","id":"padding_top","min":0,"max":120,"step":4,"unit":"px","label":"Padding top","default":48},
+    {"type":"range","id":"padding_bottom","min":0,"max":120,"step":4,"unit":"px","label":"Padding bottom","default":48}
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Row",
+      "limit": 10,
+      "settings": [
+        {"type":"text","id":"feature","label":"Feature","default":"Setup time"},
+        {"type":"text","id":"our_product","label":"Our product","default":"Under 1 minute"},
+        {"type":"text","id":"traditional","label":"Traditional","default":"10+ minutes"}
+      ]
+    }
+  ],
+  "presets":[
+    {
+      "name":"Product Comparison",
+      "blocks":[
+        {"type":"row"},
+        {"type":"row","settings":{"feature":"Ease of use","our_product":"Beginner-friendly","traditional":"Complex and inconsistent"}},
+        {"type":"row","settings":{"feature":"Cost over time","our_product":"One-time value","traditional":"Recurring spend"}}
+      ]
+    }
+  ]
+}
+{% endschema %}

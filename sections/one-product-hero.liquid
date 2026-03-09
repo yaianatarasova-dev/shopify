@@ -1,0 +1,284 @@
+{% liquid
+  assign hero_product = section.settings.product
+  assign selected_variant = nil
+  if hero_product != blank
+    assign selected_variant = hero_product.selected_or_first_available_variant
+  endif
+%}
+
+{%- style -%}
+  .one-product-hero-{{ section.id }} {
+    padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
+  }
+
+  .one-product-hero__grid-{{ section.id }} {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+    grid-template-columns: 1fr;
+  }
+
+  .one-product-hero__media-{{ section.id }} {
+    border-radius: 1.2rem;
+    overflow: hidden;
+    background: rgba(var(--color-foreground), 0.04);
+  }
+
+  .one-product-hero__media-{{ section.id }} img,
+  .one-product-hero__media-{{ section.id }} video {
+    width: 100%;
+    display: block;
+    height: auto;
+    object-fit: cover;
+  }
+
+  .one-product-hero__headline-{{ section.id }} {
+    margin: 0 0 1rem;
+  }
+
+  .one-product-hero__subheadline-{{ section.id }} {
+    margin: 0 0 1rem;
+    color: rgba(var(--color-foreground), 0.82);
+  }
+
+  .one-product-hero__value-{{ section.id }} {
+    margin: 0 0 1.8rem;
+    font-size: 1.7rem;
+    line-height: 1.5;
+  }
+
+  .one-product-hero__trust-{{ section.id }} {
+    display: grid;
+    gap: 0.8rem;
+    margin-top: 1.4rem;
+  }
+
+  .one-product-hero__trust-item-{{ section.id }} {
+    padding: 0.8rem 1rem;
+    border: 1px solid rgba(var(--color-foreground), 0.15);
+    border-radius: 0.8rem;
+    font-size: 1.3rem;
+    line-height: 1.4;
+  }
+
+  .one-product-hero__price-{{ section.id }} {
+    margin: 0 0 1rem;
+    font-weight: 700;
+    font-size: 2.2rem;
+  }
+
+  .one-product-hero__form-{{ section.id }} .product-form__buttons {
+    max-width: 100%;
+  }
+
+  @media screen and (min-width: 990px) {
+    .one-product-hero__grid-{{ section.id }} {
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 4rem;
+    }
+
+    .one-product-hero__trust-{{ section.id }} {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+{%- endstyle -%}
+
+<section id="{{ section.settings.anchor_id | escape }}" class="one-product-hero-{{ section.id }} color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width one-product-hero__grid-{{ section.id }}">
+    <div class="one-product-hero__media-{{ section.id }}">
+      {% if section.settings.video != blank %}
+        {{
+          section.settings.video
+          | video_tag:
+            image_size: '1100x',
+            autoplay: section.settings.autoplay_video,
+            loop: section.settings.autoplay_video,
+            controls: true,
+            muted: section.settings.autoplay_video
+        }}
+      {% elsif section.settings.image != blank %}
+        {{
+          section.settings.image
+          | image_url: width: 1400
+          | image_tag:
+            loading: 'eager',
+            widths: '550, 750, 1100, 1400',
+            sizes: '(min-width: 990px) 50vw, 100vw',
+            alt: section.settings.headline | escape
+        }}
+      {% elsif hero_product != blank and hero_product.featured_image != blank %}
+        {{
+          hero_product.featured_image
+          | image_url: width: 1400
+          | image_tag:
+            loading: 'eager',
+            widths: '550, 750, 1100, 1400',
+            sizes: '(min-width: 990px) 50vw, 100vw',
+            alt: hero_product.title | escape
+        }}
+      {% endif %}
+    </div>
+
+    <div>
+      <h1 class="one-product-hero__headline-{{ section.id }} {{ section.settings.heading_size }}">{{ section.settings.headline }}</h1>
+      <p class="one-product-hero__subheadline-{{ section.id }} h4">{{ section.settings.subheadline }}</p>
+      <div class="one-product-hero__value-{{ section.id }} rte">{{ section.settings.value_prop }}</div>
+
+      {% if hero_product != blank and selected_variant != nil %}
+        <p class="one-product-hero__price-{{ section.id }}">{{ selected_variant.price | money }}</p>
+        <product-form class="one-product-hero__form-{{ section.id }}" data-hide-errors="true">
+          {%- form 'product', hero_product, id: 'OneProductHeroForm-' | append: section.id, class: 'form' -%}
+            <input type="hidden" name="id" value="{{ selected_variant.id }}">
+            <div class="product-form__buttons">
+              <button
+                type="submit"
+                name="add"
+                class="product-form__submit button button--full-width"
+                {% unless selected_variant.available %}
+                  disabled
+                {% endunless %}
+              >
+                {% if selected_variant.available %}
+                  {{ section.settings.cta_label }}
+                {% else %}
+                  {{ 'products.product.sold_out' | t }}
+                {% endif %}
+              </button>
+            </div>
+          {%- endform -%}
+        </product-form>
+      {% else %}
+        <a href="#" class="button button--full-width">{{ section.settings.cta_label }}</a>
+      {% endif %}
+
+      <div class="one-product-hero__trust-{{ section.id }}" role="list" aria-label="Trust badges">
+        {% for block in section.blocks %}
+          <div class="one-product-hero__trust-item-{{ section.id }}" {{ block.shopify_attributes }} role="listitem">
+            {{ block.settings.text }}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "One Product Hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "Section anchor id",
+      "default": "product"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Hero image"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Hero video"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay_video",
+      "label": "Autoplay video (muted)",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Headline",
+      "default": "The one product that fixes your daily frustration"
+    },
+    {
+      "type": "text",
+      "id": "subheadline",
+      "label": "Subheadline",
+      "default": "Portable. Powerful. Built for real life."
+    },
+    {
+      "type": "richtext",
+      "id": "value_prop",
+      "label": "Value proposition",
+      "default": "<p>Get premium performance in seconds with a simple routine you can stick to.</p>"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Add to cart button",
+      "default": "Buy now"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Heading size",
+      "default": "h0",
+      "options": [
+        { "value": "h2", "label": "Small" },
+        { "value": "h1", "label": "Medium" },
+        { "value": "h0", "label": "Large" }
+      ]
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 32
+    }
+  ],
+  "blocks": [
+    {
+      "type": "badge",
+      "name": "Trust badge",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Badge text",
+          "default": "Free tracked shipping"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "One Product Hero",
+      "blocks": [
+        { "type": "badge", "settings": { "text": "Free tracked shipping" } },
+        { "type": "badge", "settings": { "text": "30-day money-back guarantee" } },
+        { "type": "badge", "settings": { "text": "Secure checkout" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

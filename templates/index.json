@@ -1,1 +1,314 @@
-{"sections":{"rich-text":{"type":"rich-text","blocks":{"heading":{"type":"heading","settings":{"heading":"Handcrafted products","heading_size":"hxl"}}},"block_order":["heading"],"settings":{"desktop_content_position":"center","content_alignment":"center","color_scheme":"scheme-1","full_width":false,"padding_top":40,"padding_bottom":60}},"featured-product":{"type":"featured-product","blocks":{"title":{"type":"title","settings":{"heading_size":"h2"}},"price":{"type":"price","settings":{}},"text":{"type":"text","settings":{"text":"Enter a description of your featured product. Make sure to mention what makes it special, and what sets it apart from the competition.","text_style":"subtitle"}},"variant_picker":{"type":"variant_picker","settings":{"picker_type":"button","swatch_shape":"circle"}},"buy_buttons":{"type":"buy_buttons","settings":{"show_dynamic_checkout":true,"show_gift_card_recipient":true}},"share":{"type":"share","settings":{"share_label":"Share"}}},"block_order":["title","price","text","variant_picker","buy_buttons","share"],"settings":{"product":"","color_scheme":"scheme-1","secondary_background":false,"media_size":"medium","constrain_to_viewport":true,"media_fit":"contain","media_position":"left","image_zoom":"lightbox","hide_variants":false,"enable_video_looping":true,"padding_top":32,"padding_bottom":48}},"image-banner":{"type":"image-banner","settings":{"image_overlay_opacity":0,"image_height":"small","image_behavior":"none","desktop_content_position":"middle-center","desktop_content_alignment":"center","show_text_box":true,"color_scheme":"scheme-1","stack_images_on_mobile":true,"mobile_content_alignment":"center","show_text_below":true}},"rich-text-1":{"type":"rich-text","blocks":{"text":{"type":"text","settings":{"text":"<p>THE REVIEWS<\/p>"}},"heading":{"type":"heading","settings":{"heading":"Testimonials","heading_size":"h0"}}},"block_order":["text","heading"],"settings":{"desktop_content_position":"center","content_alignment":"center","color_scheme":"scheme-3","full_width":true,"padding_top":40,"padding_bottom":20}},"multicolumn":{"type":"multicolumn","blocks":{"column":{"type":"column","settings":{"title":"So soft","text":"<p>“I really love how soft the leather is. It feels and smells like quality.” – John S.<\/p>","link_label":"","link":""}},"column-1":{"type":"column","settings":{"title":"Wicked smart","text":"<p>\"The bag is great. The way it adapts is so clever. I can't live without it.” – Jane K.<\/p>","link_label":"","link":""}},"column-2":{"type":"column","settings":{"title":"Elegant","text":"<p>“Premium quality, as always. I adore the elegant yet simplistic design.” – Anne L.<\/p>","link_label":"","link":""}}},"block_order":["column","column-1","column-2"],"settings":{"title":"","heading_size":"h1","image_width":"full","image_ratio":"adapt","button_label":"","button_link":"","columns_desktop":3,"column_alignment":"left","background_style":"none","color_scheme":"scheme-3","columns_mobile":"1","swipe_on_mobile":false,"padding_top":36,"padding_bottom":36}}},"order":["rich-text","featured-product","image-banner","rich-text-1","multicolumn"]}
+{
+  "sections": {
+    "one-product-hero": {
+      "type": "one-product-hero",
+      "settings": {
+        "anchor_id": "product",
+        "product": "",
+        "autoplay_video": false,
+        "headline": "The one product that fixes your daily frustration",
+        "subheadline": "Portable. Powerful. Built for real life.",
+        "value_prop": "<p>Get premium performance in seconds with a simple routine you can stick to.</p>",
+        "cta_label": "Buy now",
+        "heading_size": "h0",
+        "color_scheme": "scheme-1",
+        "padding_top": 24,
+        "padding_bottom": 24
+      },
+      "blocks": {
+        "badge-1": {
+          "type": "badge",
+          "settings": {
+            "text": "Free tracked shipping"
+          }
+        },
+        "badge-2": {
+          "type": "badge",
+          "settings": {
+            "text": "30-day money-back guarantee"
+          }
+        },
+        "badge-3": {
+          "type": "badge",
+          "settings": {
+            "text": "Secure checkout"
+          }
+        }
+      },
+      "block_order": ["badge-1", "badge-2", "badge-3"]
+    },
+    "cta-banner-top": {
+      "type": "cta-banner",
+      "settings": {
+        "product": "",
+        "urgency_text": "Limited launch offer available today",
+        "heading": "Claim yours before stock runs out",
+        "subtext": "Fast shipping, risk-free 30-day guarantee.",
+        "button_label": "Add to cart now",
+        "color_scheme": "scheme-3",
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "problem-solution": {
+      "type": "problem-solution",
+      "settings": {
+        "heading": "From daily pain point to simple fix",
+        "body": "<p>Most alternatives are slow, messy, or unreliable. Our product gives you a fast and repeatable result in minutes.</p>",
+        "before_label": "Before",
+        "after_label": "After",
+        "color_scheme": "scheme-2",
+        "padding_top": 44,
+        "padding_bottom": 44
+      }
+    },
+    "benefits-icons": {
+      "type": "benefits-icons",
+      "settings": {
+        "heading": "Why customers switch",
+        "color_scheme": "scheme-1",
+        "padding_top": 40,
+        "padding_bottom": 40
+      },
+      "blocks": {
+        "benefit-1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "truck",
+            "title": "Portable",
+            "text": "Take it anywhere."
+          }
+        },
+        "benefit-2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "lightning",
+            "title": "Powerful",
+            "text": "Fast results every day."
+          }
+        },
+        "benefit-3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "check",
+            "title": "Easy to use",
+            "text": "Simple 3-step routine."
+          }
+        },
+        "benefit-4": {
+          "type": "benefit",
+          "settings": {
+            "icon": "box",
+            "title": "Multi-purpose",
+            "text": "Works across multiple use cases."
+          }
+        }
+      },
+      "block_order": ["benefit-1", "benefit-2", "benefit-3", "benefit-4"]
+    },
+    "product-demo": {
+      "type": "product-demo",
+      "settings": {
+        "heading": "How to use it in 3 easy steps",
+        "color_scheme": "scheme-2",
+        "padding_top": 44,
+        "padding_bottom": 44
+      },
+      "blocks": {
+        "step-1": {
+          "type": "step",
+          "settings": {
+            "title": "Prep",
+            "text": "Set up in less than a minute."
+          }
+        },
+        "step-2": {
+          "type": "step",
+          "settings": {
+            "title": "Use",
+            "text": "Apply with a simple motion."
+          }
+        },
+        "step-3": {
+          "type": "step",
+          "settings": {
+            "title": "Enjoy",
+            "text": "See and feel the result immediately."
+          }
+        }
+      },
+      "block_order": ["step-1", "step-2", "step-3"]
+    },
+    "social-proof-reviews": {
+      "type": "social-proof-reviews",
+      "settings": {
+        "anchor_id": "reviews",
+        "heading": "Loved by thousands of customers",
+        "color_scheme": "scheme-1",
+        "padding_top": 44,
+        "padding_bottom": 44
+      },
+      "blocks": {
+        "review-1": {
+          "type": "review",
+          "settings": {
+            "stars": "5/5",
+            "quote": "I noticed a difference immediately. Super simple and worth every dollar.",
+            "name": "Sarah M."
+          }
+        },
+        "review-2": {
+          "type": "review",
+          "settings": {
+            "stars": "5/5",
+            "quote": "Way better than alternatives. Fast shipping and premium quality.",
+            "name": "Jason L."
+          }
+        },
+        "review-3": {
+          "type": "review",
+          "settings": {
+            "stars": "5/5",
+            "quote": "Exactly as advertised. I use it daily now.",
+            "name": "Emily R."
+          }
+        }
+      },
+      "block_order": ["review-1", "review-2", "review-3"]
+    },
+    "product-comparison": {
+      "type": "product-comparison",
+      "settings": {
+        "heading": "Our Product vs Traditional Alternatives",
+        "feature_col_label": "Feature",
+        "our_col_label": "Our Product",
+        "other_col_label": "Traditional Alternatives",
+        "color_scheme": "scheme-2",
+        "padding_top": 44,
+        "padding_bottom": 44
+      },
+      "blocks": {
+        "row-1": {
+          "type": "row",
+          "settings": {
+            "feature": "Setup time",
+            "our_product": "Under 1 minute",
+            "traditional": "10+ minutes"
+          }
+        },
+        "row-2": {
+          "type": "row",
+          "settings": {
+            "feature": "Ease of use",
+            "our_product": "Beginner-friendly",
+            "traditional": "Complex and inconsistent"
+          }
+        },
+        "row-3": {
+          "type": "row",
+          "settings": {
+            "feature": "Cost over time",
+            "our_product": "One-time value",
+            "traditional": "Recurring spend"
+          }
+        }
+      },
+      "block_order": ["row-1", "row-2", "row-3"]
+    },
+    "whats-included": {
+      "type": "whats-included",
+      "settings": {
+        "heading": "What's included in the box",
+        "color_scheme": "scheme-1",
+        "padding_top": 40,
+        "padding_bottom": 40
+      },
+      "blocks": {
+        "item-1": {
+          "type": "item",
+          "settings": {
+            "title": "Main product"
+          }
+        },
+        "item-2": {
+          "type": "item",
+          "settings": {
+            "title": "Charging cable"
+          }
+        },
+        "item-3": {
+          "type": "item",
+          "settings": {
+            "title": "Storage pouch"
+          }
+        },
+        "item-4": {
+          "type": "item",
+          "settings": {
+            "title": "Quick-start guide"
+          }
+        }
+      },
+      "block_order": ["item-1", "item-2", "item-3", "item-4"]
+    },
+    "landing-faq": {
+      "type": "landing-faq",
+      "settings": {
+        "anchor_id": "faq",
+        "heading": "Frequently asked questions",
+        "color_scheme": "scheme-2",
+        "padding_top": 44,
+        "padding_bottom": 44
+      },
+      "blocks": {
+        "faq-1": {
+          "type": "faq",
+          "settings": {
+            "question": "How fast is shipping?",
+            "answer": "<p>Most orders are processed in 24 hours and delivered in 5-10 business days.</p>"
+          }
+        },
+        "faq-2": {
+          "type": "faq",
+          "settings": {
+            "question": "Is there a guarantee?",
+            "answer": "<p>Yes. You are covered by our 30-day money-back guarantee.</p>"
+          }
+        },
+        "faq-3": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I track my order?",
+            "answer": "<p>Yes. Tracking is sent by email once your order ships.</p>"
+          }
+        }
+      },
+      "block_order": ["faq-1", "faq-2", "faq-3"]
+    },
+    "cta-banner-bottom": {
+      "type": "cta-banner",
+      "settings": {
+        "product": "",
+        "urgency_text": "Final reminder: promo ends soon",
+        "heading": "Order now and lock in today's price",
+        "subtext": "One tap to complete your order.",
+        "button_label": "Buy now",
+        "color_scheme": "scheme-3",
+        "padding_top": 32,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "one-product-hero",
+    "cta-banner-top",
+    "problem-solution",
+    "benefits-icons",
+    "product-demo",
+    "social-proof-reviews",
+    "product-comparison",
+    "whats-included",
+    "landing-faq",
+    "cta-banner-bottom"
+  ]
+}

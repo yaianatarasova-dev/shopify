@@ -1,0 +1,127 @@
+{%- style -%}
+  .product-demo-{{ section.id }} {
+    padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
+  }
+
+  .product-demo__grid-{{ section.id }} {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: 1fr;
+  }
+
+  .product-demo__steps-{{ section.id }} {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .product-demo__step-{{ section.id }} {
+    border-left: 3px solid rgba(var(--color-foreground), 0.25);
+    padding-left: 1rem;
+  }
+
+  .product-demo__media-{{ section.id }} {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .product-demo__media-item-{{ section.id }} {
+    border-radius: 1rem;
+    overflow: hidden;
+  }
+
+  .product-demo__media-item-{{ section.id }} img,
+  .product-demo__video-{{ section.id }} video {
+    width: 100%;
+    display: block;
+    height: auto;
+  }
+
+  .product-demo__video-{{ section.id }} {
+    margin-top: 1rem;
+    border-radius: 1rem;
+    overflow: hidden;
+  }
+
+  @media screen and (min-width: 990px) {
+    .product-demo__grid-{{ section.id }} {
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 3rem;
+      align-items: center;
+    }
+  }
+{%- endstyle -%}
+
+<section class="product-demo-{{ section.id }} color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width product-demo__grid-{{ section.id }}">
+    <div>
+      <h2 class="h1">{{ section.settings.heading }}</h2>
+      <div class="product-demo__steps-{{ section.id }}">
+        {% for block in section.blocks %}
+          {% if block.type == 'step' %}
+            <div class="product-demo__step-{{ section.id }}" {{ block.shopify_attributes }}>
+              <h3 class="h4">{{ forloop.index }}. {{ block.settings.title }}</h3>
+              <p>{{ block.settings.text }}</p>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+
+    <div>
+      <div class="product-demo__media-{{ section.id }}">
+        {% if section.settings.image_1 != blank %}
+          <div class="product-demo__media-item-{{ section.id }}">
+            {{ section.settings.image_1 | image_url: width: 1000 | image_tag: loading: 'lazy', widths: '400, 700, 1000', sizes: '(min-width: 990px) 24vw, 48vw', alt: 'Product usage 1' }}
+          </div>
+        {% endif %}
+        {% if section.settings.image_2 != blank %}
+          <div class="product-demo__media-item-{{ section.id }}">
+            {{ section.settings.image_2 | image_url: width: 1000 | image_tag: loading: 'lazy', widths: '400, 700, 1000', sizes: '(min-width: 990px) 24vw, 48vw', alt: 'Product usage 2' }}
+          </div>
+        {% endif %}
+      </div>
+      {% if section.settings.video != blank %}
+        <div class="product-demo__video-{{ section.id }}">
+          {{ section.settings.video | video_tag: image_size: '1200x', controls: true }}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product Demo",
+  "settings": [
+    {"type":"text","id":"heading","label":"Heading","default":"How to use it in 3 easy steps"},
+    {"type":"image_picker","id":"image_1","label":"Usage image 1"},
+    {"type":"image_picker","id":"image_2","label":"Usage image 2"},
+    {"type":"video","id":"video","label":"Demo video (optional)"},
+    {"type":"color_scheme","id":"color_scheme","label":"Color scheme","default":"scheme-2"},
+    {"type":"range","id":"padding_top","min":0,"max":120,"step":4,"unit":"px","label":"Padding top","default":48},
+    {"type":"range","id":"padding_bottom","min":0,"max":120,"step":4,"unit":"px","label":"Padding bottom","default":48}
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "limit": 5,
+      "settings": [
+        {"type":"text","id":"title","label":"Title","default":"Unbox"},
+        {"type":"text","id":"text","label":"Description","default":"Take the product out and get it ready in seconds."}
+      ]
+    }
+  ],
+  "presets":[
+    {
+      "name":"Product Demo",
+      "blocks":[
+        {"type":"step","settings":{"title":"Prep","text":"Set up in less than a minute."}},
+        {"type":"step","settings":{"title":"Use","text":"Apply with a simple motion."}},
+        {"type":"step","settings":{"title":"Enjoy","text":"See and feel the result immediately."}}
+      ]
+    }
+  ]
+}
+{% endschema %}

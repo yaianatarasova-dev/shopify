@@ -1,0 +1,94 @@
+{%- style -%}
+  .problem-solution-{{ section.id }} {
+    padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
+  }
+
+  .problem-solution__grid-{{ section.id }} {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .problem-solution__visuals-{{ section.id }} {
+    display: grid;
+    gap: 1.2rem;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .problem-solution__card-{{ section.id }} {
+    border-radius: 1.2rem;
+    overflow: hidden;
+    border: 1px solid rgba(var(--color-foreground), 0.12);
+    background: rgba(var(--color-foreground), 0.02);
+  }
+
+  .problem-solution__card-{{ section.id }} img {
+    width: 100%;
+    display: block;
+  }
+
+  .problem-solution__label-{{ section.id }} {
+    padding: 0.8rem 1rem;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 0;
+  }
+
+  @media screen and (min-width: 990px) {
+    .problem-solution__grid-{{ section.id }} {
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+  }
+{%- endstyle -%}
+
+<section class="problem-solution-{{ section.id }} color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width problem-solution__grid-{{ section.id }}">
+    <div>
+      <h2 class="h1">{{ section.settings.heading }}</h2>
+      <div class="rte">{{ section.settings.body }}</div>
+    </div>
+    <div class="problem-solution__visuals-{{ section.id }}">
+      <div class="problem-solution__card-{{ section.id }}">
+        {% if section.settings.before_image != blank %}
+          {{
+            section.settings.before_image
+            | image_url: width: 900
+            | image_tag: loading: 'lazy', widths: '400, 700, 900', sizes: '(min-width: 990px) 24vw, 48vw', alt: 'Before'
+          }}
+        {% endif %}
+        <p class="problem-solution__label-{{ section.id }}">{{ section.settings.before_label }}</p>
+      </div>
+      <div class="problem-solution__card-{{ section.id }}">
+        {% if section.settings.after_image != blank %}
+          {{
+            section.settings.after_image
+            | image_url: width: 900
+            | image_tag: loading: 'lazy', widths: '400, 700, 900', sizes: '(min-width: 990px) 24vw, 48vw', alt: 'After'
+          }}
+        {% endif %}
+        <p class="problem-solution__label-{{ section.id }}">{{ section.settings.after_label }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Problem Solution",
+  "settings": [
+    {"type":"text","id":"heading","label":"Heading","default":"From daily pain point to simple fix"},
+    {"type":"richtext","id":"body","label":"Body","default":"<p>Most alternatives are slow, messy, or unreliable. Our product gives you a fast and repeatable result in minutes.</p>"},
+    {"type":"image_picker","id":"before_image","label":"Before image"},
+    {"type":"text","id":"before_label","label":"Before label","default":"Before"},
+    {"type":"image_picker","id":"after_image","label":"After image"},
+    {"type":"text","id":"after_label","label":"After label","default":"After"},
+    {"type":"color_scheme","id":"color_scheme","label":"Color scheme","default":"scheme-2"},
+    {"type":"range","id":"padding_top","min":0,"max":120,"step":4,"unit":"px","label":"Padding top","default":48},
+    {"type":"range","id":"padding_bottom","min":0,"max":120,"step":4,"unit":"px","label":"Padding bottom","default":48}
+  ],
+  "presets":[{"name":"Problem Solution"}]
+}
+{% endschema %}

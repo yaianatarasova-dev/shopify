@@ -1,0 +1,175 @@
+.template-index {
+  --landing-accent: #e7792f;
+  --landing-accent-2: #ffb36b;
+  --landing-ink: #11151c;
+  --landing-surface: rgba(255, 255, 255, 0.66);
+  --landing-shadow: 0 20px 55px rgba(10, 16, 24, 0.12);
+}
+
+.template-index .shopify-section {
+  position: relative;
+}
+
+.template-index .shopify-section:nth-of-type(odd)::before {
+  content: '';
+  position: absolute;
+  inset: 8% auto auto -8rem;
+  width: 18rem;
+  height: 18rem;
+  background: radial-gradient(circle, rgba(231, 121, 47, 0.18), rgba(231, 121, 47, 0));
+  pointer-events: none;
+  filter: blur(6px);
+}
+
+.template-index [class*='one-product-hero-'] {
+  position: relative;
+  overflow: clip;
+}
+
+.template-index [class*='one-product-hero-']::after {
+  content: '';
+  position: absolute;
+  right: -8rem;
+  top: -6rem;
+  width: 24rem;
+  height: 24rem;
+  background: radial-gradient(circle, rgba(255, 179, 107, 0.35), rgba(255, 179, 107, 0));
+  z-index: 0;
+  pointer-events: none;
+}
+
+.template-index [class*='one-product-hero__grid-'] {
+  position: relative;
+  z-index: 1;
+}
+
+.template-index [class*='one-product-hero__media-'] {
+  border: 1px solid rgba(17, 21, 28, 0.1);
+  box-shadow: var(--landing-shadow);
+}
+
+.template-index [class*='one-product-hero__headline-'] {
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.template-index [class*='one-product-hero__subheadline-'] {
+  font-weight: 600;
+  color: rgba(17, 21, 28, 0.78);
+}
+
+.template-index [class*='one-product-hero__trust-item-'] {
+  background: var(--landing-surface);
+  border: 1px solid rgba(17, 21, 28, 0.14);
+  backdrop-filter: blur(8px);
+}
+
+.template-index [class*='product-demo__media-item-'],
+.template-index [class*='social-proof__card-'],
+.template-index [class*='benefits-icons__item-'],
+.template-index [class*='whats-included__item-'],
+.template-index [class*='problem-solution__card-'] {
+  box-shadow: 0 12px 35px rgba(10, 16, 24, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.template-index [class*='product-demo__media-item-']:hover,
+.template-index [class*='social-proof__card-']:hover,
+.template-index [class*='benefits-icons__item-']:hover,
+.template-index [class*='whats-included__item-']:hover,
+.template-index [class*='problem-solution__card-']:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(10, 16, 24, 0.12);
+}
+
+.template-index [class*='cta-banner__inner-'] {
+  border-radius: 1.8rem;
+  padding: 2.2rem 1.6rem;
+  background: linear-gradient(130deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.06));
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 18px 46px rgba(5, 8, 12, 0.2);
+}
+
+.template-index .button,
+.template-index .product-form__submit {
+  border-radius: 999px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.template-index [class*='one-product-hero__form-'] .product-form__submit,
+.template-index [class*='cta-banner__form-'] .product-form__submit {
+  background: linear-gradient(135deg, var(--landing-accent), #d96410);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 10px 30px rgba(217, 100, 16, 0.35);
+}
+
+.template-index [class*='one-product-hero__form-'] .product-form__submit:hover,
+.template-index [class*='cta-banner__form-'] .product-form__submit:hover {
+  filter: brightness(1.04);
+}
+
+.template-index .section-header .header__landing-cta {
+  background: linear-gradient(135deg, var(--landing-accent), #d96410);
+  border: 0;
+  color: #fff;
+}
+
+.template-index [class*='product-comparison__table-'] th {
+  background: rgba(17, 21, 28, 0.06);
+}
+
+.template-index [class*='landing-faq__item-'] {
+  transition: background-color 0.2s ease;
+}
+
+.template-index [class*='landing-faq__item-'][open] {
+  background: rgba(17, 21, 28, 0.04);
+}
+
+@media screen and (max-width: 989px) {
+  .template-index .section-header .header__landing-mobile {
+    position: fixed;
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.7rem;
+    padding: 0.9rem;
+    border-radius: 1.2rem;
+    background: rgba(17, 21, 28, 0.86);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(8px);
+  }
+
+  .template-index .section-header .header__landing-mobile .header__landing-link {
+    display: none;
+  }
+
+  .template-index .section-header .header__landing-mobile .header__landing-cta {
+    width: 100%;
+    text-align: center;
+    min-height: 4.2rem;
+  }
+
+  .template-index [class*='one-product-hero-'] {
+    padding-top: 1.6rem;
+  }
+
+  .template-index main#MainContent {
+    padding-bottom: 8.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .template-index [class*='product-demo__media-item-'],
+  .template-index [class*='social-proof__card-'],
+  .template-index [class*='benefits-icons__item-'],
+  .template-index [class*='whats-included__item-'],
+  .template-index [class*='problem-solution__card-'] {
+    transition: none;
+  }
+}
